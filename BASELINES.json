@@ -1,0 +1,34 @@
+{
+  "reviewed_at": "2026-10-29",
+  "scope": "Representative maintained reference/production implementations. No implementation is certified globally optimal.",
+  "channel_providers": {
+    "ldpc5g": {"provider": "sionna-no-rt", "version": "2.2.0", "construction": "3GPP TS 38.212 rate-matched LDPC", "decoder": "boxplus-phi belief propagation", "upstream": "https://github.com/NVlabs/sionna"},
+    "polar5g": {"provider": "sionna-no-rt", "version": "2.2.0", "construction": "5G uplink UCI with CRC and rate matching", "decoder": "CRC-aided SCL", "upstream": "https://github.com/NVlabs/sionna"},
+    "turbo": {"provider": "sionna-no-rt", "version": "2.2.0", "construction": "3GPP interleaver, terminated parallel concatenated convolutional code", "decoder": "iterative MAP BCJR", "upstream": "https://github.com/NVlabs/sionna"},
+    "conv": {"provider": "sionna-no-rt", "version": "2.2.0", "construction": "terminated rate-1/2 constraint-length-7", "decoder": "soft Viterbi", "upstream": "https://github.com/NVlabs/sionna"},
+    "modulation": {"provider": "sionna-no-rt", "version": "2.2.0", "construction": "real BPSK; 3GPP Gray square QAM 4/16/64/256 with fixed public scrambler", "decoder": "exact APP demapper, known noise variance", "upstream": "https://github.com/NVlabs/sionna"},
+    "rs": {"provider": "reedsolo", "version": "1.7.0", "construction": "shortened/chunked GF(256) Reed-Solomon", "upstream": "https://github.com/tomerfiliba-org/reedsolomon"}
+  },
+  "source_providers": {
+    "structured": ["canonical JSON", "canonical CBOR via cbor2", "gzip", "Zstandard", "trained Zstandard dictionaries", "quality-matched numeric quantization"],
+    "text": ["UTF-8", "gzip", "Zstandard", "trained Zstandard dictionaries"],
+    "image": ["PNG", "lossless WebP", "JPEG", "WebP", "AVIF", "JPEG XL via libjxl"],
+    "audio": ["PCM16/WAV", "FLAC", "Opus via libopus"]
+  },
+  "research_coverage_requirements": [
+    "An independently reviewed current baseline roster and tuning budget",
+    "Learned image/audio codec adapters appropriate to the task, in addition to conventional codecs",
+    "A semantic task evaluator if claims concern meaning or downstream decisions",
+    "Actual package and native codec versions recorded by doctor; old FFmpeg/libjxl/libopus builds cannot be called the latest",
+    "A link/transport baseline matching the actual deployment, including HARQ/ARQ if deployed",
+    "Measured channel/traffic validation and independent replication for deployment claims"
+  ],
+  "sources": [
+    "https://nvlabs.github.io/sionna/phy/index.html",
+    "https://github.com/NVlabs/sionna",
+    "https://github.com/aff3ct/aff3ct",
+    "https://github.com/facebook/zstd",
+    "https://github.com/libjxl/libjxl",
+    "https://opus-codec.org/"
+  ]
+}

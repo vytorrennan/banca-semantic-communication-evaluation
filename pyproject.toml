@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "sembench-evaluation"
+version = "0.1.0"
+description = "Independent, multimodal source/channel communication evaluation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy==2.5.4", "scipy>=1.15.3", "cbor2==6.1.5", "zstandard==0.25.0", "reedsolo==1.7.0", "Pillow>=12.0", "scikit-image>=0.25", "soundfile>=0.13", "imagecodecs==2026.10.10", "rapidfuzz>=3.14", "sionna-no-rt==2.2.0"]
+[project.optional-dependencies]
+test = ["pytest>=8", "hypothesis>=6"]
+[project.scripts]
+sembench = "sembench.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

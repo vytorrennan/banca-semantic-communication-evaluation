@@ -1,0 +1,24 @@
+# Baseline coverage and maintenance
+
+`BASELINES.json` records the upstream roster reviewed during construction. Sionna 2.2.0 was verified against its official release documentation, not inferred from the old project code. The implemented FEC adapters call that library directly, including rate matching, CRC-aided polar decoding and terminated-code behavior. RS is shortened for short frames. Turbo decoder inputs are clipped to |LLR| ≤ 20 because the upstream MAP decoder fails above roughly 50–80, which otherwise breaks the turbo baseline at high SNR and with combined repetitions; the clip leaves low-SNR performance unchanged. Modulation uses the upstream Sionna 3GPP Gray QAM mapper and exact APP demapper; calibrating across modulations gives the conventional system ideal link adaptation.
+
+The Python lock and qualification report record installed versions. Native JPEG XL comes from the pinned current imagecodecs distribution. AVIF/WebP/JPEG/PNG use the installed Pillow build. Audio uses the selected FFmpeg/libopus and libsndfile builds. An operating-system FFmpeg is not automatically the latest libopus implementation. The report must retain those actual versions and binary fingerprints. Upgrade or independently justify the backend before calling the roster current for a publication.
+
+An upstream library is not proof that its particular parameters are optimal. The research generator exposes block size, rate, decoder effort, dictionary size, source quality and repetition. Review that tuning grid under the same compute/latency constraints as the candidate. The generated full grid is large. A reduced grid needs a declared justification, not removal of strong competitors after seeing results.
+
+Fixed codec quality settings can miss a fidelity contract that a real sender would meet with rate control. Image codecs therefore also accept `"target": "contract"` (`jpeg`, `webp`, `avif`, `jxl`): for each image the sender binary-searches the codec's quality scale and sends the smallest tested encoding whose own reconstruction passes the evaluator's image metric. `webp` and `jxl` fall back to lossless when no lossy level passes; `jpeg` and `avif` then send their best level, which misses honestly. The search costs several encodes per image, and that time counts toward the deadline: on a laptop CPU, full-size COCO took about 7–16 s per image for `jpeg`, `webp` and `jxl` and about 56 s for `avif`, which exceeds the default 30 s image deadline. At half size, `avif` took about 17 s. Check `deadline_met` for these competitors in development.
+
+Required review before a broad scoped claim:
+
+1. A current task-appropriate conventional and learned source-codec roster. Register contemporary learned image/audio codecs through the external interface. The provided reference examples are not the latest SOTA claim.
+2. Suitable link codes at the actual payload sizes. Include optimized standards implementations and, where relevant, other maintained libraries such as AFF3CT for independent checks.
+3. Feedback, HARQ, interleaving, packetization and incremental redundancy matching the deployment. Built-in whole-message ARQ with ideal feedback is not a substitute for a production HARQ baseline.
+4. Quality-matched conventional sources, including allowed quantization. For decision tasks, local inference followed by transmission of the decision.
+5. Validation against independent clean vectors, random payloads, noisy recovery curves and published/independently reproduced code behavior. `doctor` performs local canaries and an analytic channel BER check; it is not complete standards certification.
+6. Matching pretraining/side-information assumptions. Export and charge learned weights, dictionaries, caches and updates, or explicitly preregister a symmetric preinstalled-state deployment. Do not give one method free knowledge while charging the other.
+7. Frozen evaluator/model artifacts, target population and justified independent groups. An expert review reference is evidence to inspect, not an automatically verified credential.
+8. Independent final-test custody and replication, plus actual channel/traffic measurements for deployment claims.
+
+Do not interpret a supported comparison as “best among all existing solutions.” The implementable assertion is “better than this independently reviewed, versioned roster, for this preregistered task and operating region.” Revisit that assertion when methods, checkpoints, tasks, channel models or deployment constraints change.
+
+Strong source libraries: https://github.com/facebook/zstd and https://github.com/libjxl/libjxl . Channel references: https://github.com/NVlabs/sionna and https://github.com/aff3ct/aff3ct . Opus reference: https://opus-codec.org/ . Learned model examples: https://github.com/InterDigitalInc/CompressAI and https://github.com/facebookresearch/encodec .
